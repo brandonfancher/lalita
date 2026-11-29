@@ -1,0 +1,69 @@
+# Generates Lalita.xcodeproj. After changing this file or adding source files, run `xcodegen` here.
+name: Lalita
+options:
+  bundleIdPrefix: study.lalita
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+packages:
+  LalitaCore:
+    path: LalitaCore
+
+targets:
+  Lalita:
+    type: application
+    platform: iOS
+    sources:
+      - path: Lalita
+      # The website's own data, bundled as-is so the app and site never drift apart.
+      - path: ../data/index.json
+        group: Data
+        buildPhase: resources
+      - path: ../data/modules
+        group: Data
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: LalitaCore
+    info:
+      path: Lalita/Info.plist
+      properties:
+        CFBundleDisplayName: Lalitā
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIBackgroundModes: [audio]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: study.lalita.app
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_PREVIEWS: YES
+
+schemes:
+  Lalita:
+    build:
+      targets:
+        Lalita: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - package: LalitaCore/LalitaCoreTests

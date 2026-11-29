@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #player { position: absolute; inset: 0; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<div id="player"></div>
+<script>
+  var VIDEO_ID = "__VIDEO_ID__";
+  var ORIGIN = "__ORIGIN__";
+  var START = Number("__START__") || 0;
+
+  var player = null;
+  var ticker = null;
+  var started = false;
+  var cueAt = START;
+  var STATES = { "-1": "unstarted", "0": "ended", "1": "playing", "2": "paused", "3": "buffering", "5": "cued" };
+
+  function post(message) {
+    window.webkit.messageHandlers.lalita.postMessage(message);
+  }
+
+  function report() {
+    if (player && player.getCurrentTime) post({ type: "time", t: player.getCurrentTime() });
+  }
+
+  function startTicking() {
+    stopTicking();
+    report();
+    ticker = setInterval(report, 100);
+  }
+
+  function stopTicking() {
+    if (ticker !== null) {
+      clearInterval(ticker);
+      ticker = null;
+    }
+  }
+
+  // Commands from the app. seekTo() on a cued video would start it playing,
+  // so until the first play the position is only remembered.
+  window.lalita = {
+    play: function () {
+      if (!player) return;
+      if (!started) {
+        started = true;
+        player.seekTo(cueAt, true);
+      }
+      player.playVideo();
+    },
+    pause: function () {
+      if (player) player.pauseVideo();
+    },
+    seek: function (t) {
+      cueAt = t;
+      if (player && started) player.seekTo(t, true);
+      post({ type: "time", t: t });
+    },
+    setRate: function (r) {
+      if (player) player.setPlaybackRate(r);
+    }
+  };
+
+  function onYouTubeIframeAPIReady() {
+    player = new YT.Player("player", {
+      videoId: VIDEO_ID,
+      width: "100%",
+      height: "100%",
+      playerVars: {
+        playsinline: 1,
+        controls: 0,
+        disablekb: 1,
+        fs: 0,
+        rel: 0,
+        iv_load_policy: 3,
+        start: Math.floor(START),
+        origin: ORIGIN
+      },
+      events: {
+        onReady: function () { post({ type: "ready" }); },
+        onError: function (e) { post({ type: "error", code: e.data }); },
+        onStateChange: function (e) {
+          post({ type: "state", state: STATES[String(e.data)] || "unknown" });
+          if (e.data === YT.PlayerState.PLAYING) startTicking();
+          else { stopTicking(); report(); }
+        }
+      }
+    });
+  }
+
+  var api = document.createElement("script");
+  api.src = "https://www.youtube.com/iframe_api";
+  api.onerror = function () { post({ type: "error", code: "offline" }); };
+  document.head.appendChild(api);
+</script>
+</body>
+</html>
