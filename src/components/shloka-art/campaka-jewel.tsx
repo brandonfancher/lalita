@@ -10,10 +10,8 @@
  * up for readers in the registry, next to this artwork's entry.
  */
 
-import { artIds, campakaPetal, Flash, glint, partProps, polar, round, Star } from "./primitives";
+import { artIds, campakaPetal, diamond, Flash, glint, partProps, Pearl, polar, round, Star } from "./primitives";
 import type { ArtProps } from "./types";
-
-type Pt = { x: number; y: number };
 
 const CX = 320;
 
@@ -80,18 +78,6 @@ const STONES = [
 ];
 const SETTING_BEADS = Array.from({ length: 12 }, (_, k) => polar(JEWEL.x, JEWEL.y, 17.4, 60 + k * 30));
 
-/** A diamond seen face-on: an eight-sided girdle, the table, and the facets between them. */
-function diamond({ x, y, r }: Pt & { r: number }) {
-  const ring = (rr: number) => Array.from({ length: 8 }, (_, k) => polar(x, y, rr, 22.5 + k * 45));
-  const girdle = ring(r);
-  const table = ring(r * 0.48);
-  const poly = (ps: Pt[]) => `M ${ps.map((p) => `${p.x} ${p.y}`).join(" L ")} Z`;
-  return {
-    girdle: poly(girdle),
-    table: poly(table),
-    facets: girdle.map((g, k) => `M ${table[k].x} ${table[k].y} L ${g.x} ${g.y}`).join(" "),
-  };
-}
 const DIAMONDS = STONES.map((s) => ({ ...s, ...diamond(s) }));
 const FLASHING = [
   { stone: 0, group: 0 },
@@ -287,15 +273,7 @@ export function CampakaJewel({ idPrefix = "sa7", active = null }: ArtProps) {
       {/* A pearl hanging from the stud, breathed out as Śaṅkara says */}
       <g {...part("pearl")}>
         <circle cx={PEARL.x} cy={JEWEL.y + SETTING_R + 2.4} r={2.4} stroke="var(--gold)" strokeWidth={1} />
-        <path d={`M ${PEARL.x - 2.6} ${PEARL.y - PEARL.r + 0.6} Q ${PEARL.x} ${PEARL.y - PEARL.r - 2.4} ${PEARL.x + 2.6} ${PEARL.y - PEARL.r + 0.6} Z`} fill="var(--gold)" />
-        <circle cx={PEARL.x} cy={PEARL.y} r={PEARL.r} fill="var(--art-moon)" stroke="var(--gold)" strokeWidth={0.7} />
-        <path
-          d={`M ${round(PEARL.x + PEARL.r * 0.75)} ${round(PEARL.y - PEARL.r * 0.2)} A ${PEARL.r * 0.8} ${PEARL.r * 0.8} 0 0 1 ${round(PEARL.x - PEARL.r * 0.2)} ${round(PEARL.y + PEARL.r * 0.75)}`}
-          stroke="var(--gold-soft)"
-          strokeWidth={0.9}
-          strokeOpacity={0.7}
-        />
-        <circle cx={round(PEARL.x - PEARL.r * 0.32)} cy={round(PEARL.y - PEARL.r * 0.32)} r={1.3} fill="var(--art-core)" />
+        <Pearl x={PEARL.x} y={PEARL.y} r={PEARL.r} cap />
       </g>
     </svg>
   );

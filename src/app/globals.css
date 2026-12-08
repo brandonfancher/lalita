@@ -147,6 +147,34 @@ body::after {
   overflow-wrap: anywhere;
 }
 
+/*
+ * Sanskrit in the regional scripts uses the reader's own system fonts, named
+ * outright: left to fall back from Garamond, some browsers settle on a font
+ * that claims a script but cannot draw it. Noto covers Android and Linux,
+ * the Sangam fonts Apple, Nirmala UI Windows.
+ */
+[lang="sa-Telu"] {
+  font-family: "Noto Sans Telugu", "Telugu Sangam MN", "Nirmala UI", Gautami, sans-serif;
+}
+[lang="sa-Knda"] {
+  font-family: "Noto Sans Kannada", "Kannada Sangam MN", "Nirmala UI", Tunga, sans-serif;
+}
+[lang="sa-Mlym"] {
+  font-family: "Noto Sans Malayalam", "Malayalam Sangam MN", "Nirmala UI", Kartika, sans-serif;
+}
+[lang="sa-Taml"] {
+  font-family: "Noto Serif Tamil", "Noto Sans Tamil", "Tamil Sangam MN", "Nirmala UI", Latha, sans-serif;
+}
+[lang="sa-Gujr"] {
+  font-family: "Noto Sans Gujarati", "Gujarati Sangam MN", "Nirmala UI", Shruti, sans-serif;
+}
+[lang="sa-Beng"] {
+  font-family: "Noto Sans Bengali", "Bangla Sangam MN", "Nirmala UI", Vrinda, sans-serif;
+}
+[lang="sa-Orya"] {
+  font-family: var(--font-odia), "Noto Sans Oriya", "Oriya Sangam MN", "Nirmala UI", Kalinga, sans-serif;
+}
+
 .iast {
   font-family: var(--font-garamond), Georgia, serif;
   font-variant-ligatures: none;
@@ -265,6 +293,8 @@ body::after {
   --art-musk: #3b2518;
   /* The dark eye at the heart of a red flower; darker than the petals in both themes. */
   --art-crimson: #7e1d14;
+  /* Turmeric-dyed cord: yellower than saffron, and still yellow by lamplight, where --art-core turns cream. */
+  --art-turmeric: #d99a06;
 }
 
 [data-theme="dark"] .adornment {
@@ -278,6 +308,7 @@ body::after {
   --art-moon: #e9edf3;
   --art-musk: #34221a;
   --art-crimson: #9c3024;
+  --art-turmeric: #f0bf3f;
 }
 
 .shloka-art {
@@ -432,6 +463,28 @@ body:has([data-art-trigger]:hover) .shloka-art {
   animation: art-rise-in 200ms ease-in reverse forwards;
 }
 
+.nav-overlay[data-state="open"] {
+  animation: art-fade-in 250ms ease-out;
+}
+
+.nav-overlay[data-state="closed"] {
+  animation: art-fade-in 180ms ease-in reverse forwards;
+}
+
+.nav-drawer[data-state="open"] {
+  animation: nav-slide-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.nav-drawer[data-state="closed"] {
+  animation: nav-slide-in 180ms ease-in reverse forwards;
+}
+
+@keyframes nav-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
 @keyframes art-fade-in {
   from {
     opacity: 0;
@@ -583,6 +636,15 @@ body:has([data-art-trigger]:hover) .shloka-art {
   .adornment .m-ember {
     opacity: 0.7;
   }
+}
+
+/*
+ * The chant page is prerendered with one range. While another loads, its
+ * session (or, after a change of range, its text and player) stays hidden.
+ */
+[data-chant-pending] [data-chant-session],
+[data-chant-session] [data-loading] {
+  visibility: hidden;
 }
 
 /* Scrollbars, so panels don't get chrome that fights the palette. */
