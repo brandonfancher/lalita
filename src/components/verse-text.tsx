@@ -46,7 +46,7 @@ export function VerseText({
         <Block key={s.id} spelling={s} source={source} />
       ))}
 
-      <div>
+      <div className="print:hidden">
         <p className="eyebrow mb-2 text-ink-faint">Read it in</p>
         <div role="group" aria-label="Other scripts and spellings" className="flex flex-wrap gap-1.5 font-sans">
           {others.map((s) => (
@@ -77,6 +77,7 @@ export function VerseText({
       {others.map((s) => (
         <Block key={s.id} id={`spelling-${s.id}`} spelling={s} source={source} hidden={chosen !== s.id} />
       ))}
+      <p className="hidden text-sm print:block">{source}</p>
     </div>
   );
 }
@@ -110,13 +111,13 @@ function Block({
   };
 
   return (
-    <figure id={id} hidden={hidden} className="rounded-sm border border-line bg-surface-1/40 px-4 py-3 sm:px-5">
+    <figure id={id} hidden={hidden} className="break-inside-avoid rounded-sm border border-line bg-surface-1/40 px-4 py-3 sm:px-5">
       <figcaption className="mb-1.5 flex items-center justify-between gap-3">
         <span className="eyebrow text-ink-faint">{spelling.label}</span>
         <button
           type="button"
           onClick={copy}
-          className="inline-flex items-center gap-1.5 rounded-sm px-2 py-1 font-sans text-[12px] text-ink-faint transition-colors hover:bg-surface-2 hover:text-ink"
+          className="inline-flex items-center gap-1.5 rounded-sm px-2 py-1 font-sans text-[12px] text-ink-faint transition-colors hover:bg-surface-2 hover:text-ink print:hidden"
         >
           {copied ? <Check size={13} aria-hidden className="text-leaf" /> : <Copy size={13} aria-hidden />}
           {copied ? "Copied" : "Copy"}

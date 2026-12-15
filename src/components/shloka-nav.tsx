@@ -89,7 +89,7 @@ export function ShlokaNav({ currentId, entries }: { currentId: string; entries: 
       <div ref={anchorRef} aria-hidden />
       <nav
         aria-label="Shloka navigation"
-        className="sticky top-0 z-40 border-b border-line bg-surface-0/85 backdrop-blur-xl backdrop-saturate-150"
+        className="sticky top-0 z-40 border-b border-line bg-surface-0/85 backdrop-blur-xl backdrop-saturate-150 print:hidden"
       >
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-3 sm:px-6">
           <StepLink direction="prev" target={prev} onStep={() => step(-1)} />
