@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowDown, ArrowRight, ChevronDown } from "lucide-react";
 
 import { AksaraStrip } from "@/components/aksara-strip";
 import { CompoundTree } from "@/components/compound-tree";
@@ -17,7 +17,7 @@ import { caseInfo, cn } from "@/lib/utils";
  * Collapsed by default so the shloka page stays readable when a verse carries
  * ten or eleven names.
  */
-export function NamaList({ namas }: { namas: Nama[] }) {
+export function NamaList({ namas, commentaryIndices }: { namas: Nama[]; commentaryIndices: number[] }) {
   const [open, setOpen] = useState<number | null>(null);
 
   // A link to `#nama-457` opens that name's analysis.
@@ -101,6 +101,21 @@ export function NamaList({ namas }: { namas: Nama[] }) {
 
                 {nama.commentary && (
                   <p className="text-[1rem] leading-relaxed text-ink-muted">{nama.commentary}</p>
+                )}
+
+                {commentaryIndices.includes(nama.index) && (
+                  <a
+                    href={`#bhaskararaya-${nama.index}`}
+                    className="inline-flex items-center gap-1.5 font-sans text-sm font-medium text-sindura hover:text-sindura-soft print:hidden"
+                    onClick={(event) => {
+                      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                      const section = document.querySelector<HTMLDetailsElement>("#bhaskararaya");
+                      if (section) section.open = true;
+                    }}
+                  >
+                    Read Bhāskararāya’s commentary
+                    <ArrowDown aria-hidden size={14} />
+                  </a>
                 )}
 
                 {m && (
