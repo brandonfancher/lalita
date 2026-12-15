@@ -62,6 +62,7 @@ const shared: {
   sharedText(714, 714, 0, 1, 717),
   sharedText(742, 749, 1),
   sharedText(813, 814, 0),
+  sharedText(845, 845, 0, 1, 846),
 ];
 
 export function commentaryFor(namas: Pick<Nama, "index" | "iast">[]) {
