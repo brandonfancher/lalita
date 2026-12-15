@@ -10,7 +10,7 @@ const toggleStyle =
   "min-h-11 scroll-mt-16 cursor-pointer items-center gap-2 rounded-sm font-sans text-sm font-medium text-ink-muted hover:text-sindura focus-visible:outline-2 focus-visible:outline-offset-2 print:hidden";
 
 export interface StudySection {
-  id: "history" | "reflections" | "practice" | "passages" | "sources";
+  id: "bhaskararaya" | "history" | "reflections" | "practice" | "passages" | "sources";
   eyebrow: string;
   title: string;
   count?: number;

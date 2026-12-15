@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { AksaraStrip } from "@/components/aksara-strip";
+import { Bhaskararaya, commentaryTitle } from "@/components/bhaskararaya";
 import { ChantBar } from "@/components/chant-bar";
 import { CompoundTree } from "@/components/compound-tree";
 import { HyphenatedText } from "@/components/hyphenated-text";
@@ -10,6 +11,7 @@ import Link from "@/components/link";
 import { Divider, SectionHeading } from "@/components/ornament";
 import { ShareBar } from "@/components/share-bar";
 import { hasArtwork, ShlokaMiniature } from "@/components/shloka-art";
+import { commentaryFor } from "@/lib/bhaskararaya";
 import { getNama, getNamaIndex, type NamaIndexEntry } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 import { namaShare } from "@/lib/share";
@@ -98,6 +100,7 @@ export default async function NamaPage({ params }: { params: Promise<{ n: string
   const morph = nama.morphology;
   const ci = caseInfo(morph?.case);
   const compoundType = nama.compound?.type ? COMPOUND_LABELS[nama.compound.type] : undefined;
+  const classical = commentaryFor([nama]);
   const siblings = mod.namas.filter((n) => n.index !== nama.index);
 
   return (
@@ -186,6 +189,13 @@ export default async function NamaPage({ params }: { params: Promise<{ n: string
                     Loop its shloka until you know it &rarr;
                   </Link>
                 </p>
+              </section>
+            )}
+
+            {classical.passages.length > 0 && (
+              <section>
+                <SectionHeading eyebrow="Bhāṣya">{commentaryTitle}</SectionHeading>
+                <Bhaskararaya commentary={classical} />
               </section>
             )}
 

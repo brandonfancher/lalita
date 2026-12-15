@@ -1,0 +1,46 @@
+import index from "../../data/bhaskararaya.json";
+import transcriptions from "../../data/sastry-transcriptions.json";
+import type { Nama } from "./types";
+
+export interface Transcription {
+  title?: string;
+  paragraphs?: string[];
+  notes?: string[];
+}
+
+const text: Partial<Record<number, Transcription>> = transcriptions;
+
+// Printed page and vertical bounds in the local 1152 × 2112 facsimile.
+// A footnote can follow an unrelated entry on the same page.
+const entries: Record<number, { name: string; parts: number[][] }> = index;
+
+// Sastry sometimes discusses several names under one of their headings.
+// Include that passage once, even when the heading is in another shloka.
+// See docs/bhaskararaya.md for the edition and the indexing conventions.
+const shared = [
+  { first: 8, last: 11, under: 11, parts: entries[11].parts,
+    transcription: { paragraphs: transcriptions[11].paragraphs.slice(1), notes: transcriptions[11].notes } },
+  { first: 172, last: 173, under: 173, parts: [[109, 762, 851]] },
+  { first: 204, last: 206, under: 204, parts: [[114, 1597, 1689]] },
+  { first: 421, last: 423, under: 423, parts: [[202, 660, 1540]] },
+  { first: 425, last: 427, under: 427, parts: [[203, 1895, 1970]] },
+  { first: 624, last: 625, under: 624, parts: [[239, 1089, 1180]] },
+  { first: 653, last: 655, under: 655, parts: [[250, 720, 1919]] },
+  { first: 742, last: 749, under: 749, parts: [[276, 1252, 1346]] },
+];
+
+export function commentaryFor(namas: Pick<Nama, "index" | "iast">[]) {
+  const passages = namas.flatMap(({ index, iast }) => {
+    const entry = entries[index];
+    if (!entry?.parts.length || entry.name !== iast) return [];
+    return [{ index, iast, parts: entry.parts, transcription: text[index] }];
+  });
+
+  const supplements = shared.filter(({ first, last, under }) =>
+    !passages.some((p) => p.index === under) &&
+    passages.some((p) => p.index >= first && p.index <= last),
+  );
+  return { passages, supplements };
+}
+
+export type Commentary = ReturnType<typeof commentaryFor>;

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
+import { Bhaskararaya, commentaryTitle } from "@/components/bhaskararaya";
 import { ChantBar } from "@/components/chant-bar";
 import { breadcrumbs, JsonLd, STOTRA } from "@/components/json-ld";
 import Link from "@/components/link";
@@ -13,6 +14,7 @@ import { ShlokaNav, type NavEntry } from "@/components/shloka-nav";
 import { FurtherStudy, VerseDisclosure, type StudySection } from "@/components/shloka-study";
 import { VerseReader } from "@/components/verse-reader";
 import { VerseText } from "@/components/verse-text";
+import { commentaryFor } from "@/lib/bhaskararaya";
 import { getAllModuleIds, getModule, getModuleSummaries, getNeighbours } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 import { shlokaName, shlokaShare } from "@/lib/share";
@@ -128,6 +130,7 @@ export default async function ShlokaPage({ params }: { params: Promise<{ id: str
 
   const { prev, next } = getNeighbours(id);
   const entries = getModuleSummaries().map(toEntry);
+  const classical = commentaryFor(mod.namas);
   const share = shlokaShare(mod);
   const spellings = verseSpellings(mod.lines, mod.number);
 
@@ -198,11 +201,11 @@ export default async function ShlokaPage({ params }: { params: Promise<{ id: str
                 <SectionHeading eyebrow="Nāmāni" count={mod.namas.length}>
                   The names in this shloka
                 </SectionHeading>
-                <NamaList namas={mod.namas} />
+                <NamaList namas={mod.namas} commentaryIndices={classical.passages.map((p) => p.index)} />
               </section>
             )}
 
-            <FurtherStudy sections={studySections(mod)} />
+            <FurtherStudy sections={studySections(mod, classical)} />
           </div>
 
           <Divider className="mb-8 mt-12 print:hidden" />
@@ -238,9 +241,19 @@ function practiceTip(id: string, notes: string) {
   return first.length >= 130 ? first : second;
 }
 
-function studySections({ id, commentary, references }: StudyModule) {
+function studySections({ id, commentary, references }: StudyModule, classical: ReturnType<typeof commentaryFor>) {
   const { history, reflections, practice, crossReferences } = commentary;
   const sections: StudySection[] = [];
+
+  if (classical.passages.length) {
+    sections.push({
+      id: "bhaskararaya",
+      eyebrow: "Bhāṣya",
+      title: commentaryTitle,
+      preview: "R. Ananthakrishna Sastry’s English translation, 1925",
+      content: <Bhaskararaya commentary={classical} numbered />,
+    });
+  }
 
   if (history) {
     sections.push({
