@@ -37,6 +37,8 @@ const shared: {
   sharedText(74, 76, 1),
   sharedText(78, 79, 1),
   sharedText(94, 95, 1),
+  sharedText(94, 104, 2),
+  sharedText(90, 111, 1),
   { first: 172, last: 173, under: 173, parts: [[109, 762, 851]] },
   { first: 204, last: 206, under: 204, parts: [[114, 1597, 1689]] },
   { first: 421, last: 423, under: 423, parts: [[202, 660, 1540]] },
