@@ -17,9 +17,26 @@ const entries: Record<number, { name: string; parts: number[][] }> = index;
 // Sastry sometimes discusses several names under one of their headings.
 // Include that passage once, even when the heading is in another shloka.
 // See docs/bhaskararaya.md for the edition and the indexing conventions.
-const shared = [
-  { first: 8, last: 11, under: 11, parts: entries[11].parts,
-    transcription: { paragraphs: transcriptions[11].paragraphs.slice(1), notes: transcriptions[11].notes } },
+function sharedText(first: number, under: number, start: number) {
+  const source = text[under]!;
+  return {
+    first, last: under, under,
+    parts: entries[under].parts,
+    transcription: { paragraphs: source.paragraphs!.slice(start), notes: source.notes },
+  };
+}
+
+const shared: {
+  first: number;
+  last: number;
+  under: number;
+  parts: number[][];
+  transcription?: Transcription;
+}[] = [
+  sharedText(8, 11, 1),
+  sharedText(74, 76, 1),
+  sharedText(78, 79, 1),
+  sharedText(94, 95, 1),
   { first: 172, last: 173, under: 173, parts: [[109, 762, 851]] },
   { first: 204, last: 206, under: 204, parts: [[114, 1597, 1689]] },
   { first: 421, last: 423, under: 423, parts: [[202, 660, 1540]] },
