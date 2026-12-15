@@ -51,11 +51,11 @@ export function NamaList({ namas }: { namas: Nama[] }) {
               expanded && "bg-surface-1/70",
             )}
           >
-            <div className="group relative flex w-full items-start gap-4 px-2 py-4 transition-colors hover:bg-surface-1/60 sm:px-3">
+            <div className="group relative flex w-full items-start gap-1.5 py-4 pr-1 transition-colors hover:bg-surface-1/60 sm:gap-4 sm:px-3">
               <Link
                 href={namaPath(nama.index)}
                 aria-label={`Name ${nama.index}, ${nama.iast}: its own page`}
-                className="numerals relative z-10 w-10 shrink-0 pt-1.5 text-right font-serif text-lg text-sindura underline decoration-transparent underline-offset-4 transition-colors hover:decoration-sindura/60"
+                className="numerals relative z-10 -ml-3 min-h-11 w-11 shrink-0 whitespace-nowrap pr-1 pt-1.5 text-right font-serif text-lg text-sindura underline decoration-transparent underline-offset-4 transition-colors hover:decoration-sindura/60 sm:ml-0 sm:min-h-0 sm:w-10 sm:pr-0"
               >
                 {nama.index}
               </Link>
@@ -94,7 +94,7 @@ export function NamaList({ namas }: { namas: Nama[] }) {
             </div>
 
             {expanded && (
-              <div className="space-y-5 px-2 pb-6 pl-16 pr-3 sm:pl-[4.25rem]">
+              <div className="space-y-5 px-3 pb-6 sm:pl-[4.25rem]">
                 {nama.translation && (
                   <p className="display text-[1.15rem] leading-relaxed text-ink">{nama.translation}</p>
                 )}
@@ -130,10 +130,10 @@ export function NamaList({ namas }: { namas: Nama[] }) {
 
                 <Link
                   href={namaPath(nama.index)}
-                  className="group/link inline-flex items-center gap-1.5 font-sans text-[13px] font-medium tracking-wide text-sindura hover:text-sindura-soft"
+                  className="group/link inline-flex max-w-full items-center gap-1.5 wrap-anywhere font-sans text-[13px] font-medium tracking-wide text-sindura hover:text-sindura-soft"
                 >
                   The page for {nama.iast}, to study or share
-                  <ArrowRight size={14} className="transition-transform group-hover/link:translate-x-0.5" />
+                  <ArrowRight size={14} className="shrink-0 transition-transform group-hover/link:translate-x-0.5" />
                 </Link>
 
                 {nama.namavaliIast && (

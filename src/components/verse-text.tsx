@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Check, Copy } from "lucide-react";
 
+import { readPreference, writePreference } from "@/lib/browser-preferences";
 import type { SpelledText } from "@/lib/transliterate";
 import { cn } from "@/lib/utils";
 
@@ -28,7 +29,7 @@ export function VerseText({
   const [chosen, setChosen] = useState<string | null>(null);
 
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const saved = readPreference(STORAGE_KEY);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- restoring a choice only the browser knows
     if (saved && spellings.some((s) => s.id === saved)) setChosen(saved);
   }, [spellings]);
@@ -36,8 +37,7 @@ export function VerseText({
   const choose = (id: string) => {
     const next = chosen === id ? null : id;
     setChosen(next);
-    if (next) localStorage.setItem(STORAGE_KEY, next);
-    else localStorage.removeItem(STORAGE_KEY);
+    writePreference(STORAGE_KEY, next);
   };
 
   return (
@@ -111,7 +111,13 @@ function Block({
   };
 
   return (
-    <figure id={id} hidden={hidden} className="break-inside-avoid rounded-sm border border-line bg-surface-1/40 px-4 py-3 sm:px-5">
+    <figure
+      id={id}
+      className={cn(
+        "break-inside-avoid rounded-sm border border-line bg-surface-1/40 px-4 py-3 sm:px-5",
+        hidden && "hidden",
+      )}
+    >
       <figcaption className="mb-1.5 flex items-center justify-between gap-3">
         <span className="eyebrow text-ink-faint">{spelling.label}</span>
         <button

@@ -661,3 +661,43 @@ body:has([data-art-trigger]:hover) .shloka-art {
     transition-duration: 0.01ms !important;
   }
 }
+
+.shloka-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.shloka-disclosure > summary:hover h3 {
+  color: var(--sindura);
+}
+
+/* Derive the available actions from the native disclosures, including mixed states. */
+.study:not(:has(details:not([open]))) .study-actions button:first-child,
+.study:not(:has(details[open])) .study-actions button:last-child {
+  display: none;
+}
+
+@media (scripting: none) {
+  .study-actions,
+  #verse-scripts button,
+  #verse-scripts > p,
+  #verse-scripts div:has(> [role="group"]) {
+    display: none;
+  }
+
+  /* Without the script picker or FitText, show all spellings and let long words wrap. */
+  #verse-scripts figure,
+  #verse-scripts > div > p {
+    display: block;
+  }
+
+  article:has(#verse-text) :is(.folio, [data-fit-container]) .whitespace-nowrap {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media print {
+  .shloka-disclosure::details-content {
+    content-visibility: visible;
+  }
+}

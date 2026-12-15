@@ -10,7 +10,7 @@ import { ReferenceList } from "@/components/reference-list";
 import { ShlokaArt } from "@/components/shloka-art";
 import { ShareBar } from "@/components/share-bar";
 import { ShlokaNav, type NavEntry } from "@/components/shloka-nav";
-import { FurtherStudy, Practice, VerseDisclosure, type StudySection } from "@/components/shloka-study";
+import { FurtherStudy, VerseDisclosure, type StudySection } from "@/components/shloka-study";
 import { VerseReader } from "@/components/verse-reader";
 import { VerseText } from "@/components/verse-text";
 import { getAllModuleIds, getModule, getModuleSummaries, getNeighbours } from "@/lib/content";
@@ -202,12 +202,6 @@ export default async function ShlokaPage({ params }: { params: Promise<{ id: str
               </section>
             )}
 
-            {mod.commentary.practice && (
-              <Practice tip={practiceTip(id, mod.commentary.practice)}>
-                <Prose text={mod.commentary.practice} />
-              </Practice>
-            )}
-
             <FurtherStudy sections={studySections(mod)} />
           </div>
 
@@ -225,7 +219,7 @@ export default async function ShlokaPage({ params }: { params: Promise<{ id: str
 
 // Short cues for drills whose instructions span several long sentences.
 const practiceCues: Record<string, string> = {
-  "001": "Let the first three names grow from three syllables to five to eight. Breathe after the third, Śrīmatsiṃhāsaneśvarī.",
+  "001": "Three, five, eight syllables. Breathe after the third name.",
   "020": "Learn the first name in four pieces — śiñjāna, maṇimañjīra, maṇḍita, śrīpadāmbujā. Then run them together in one breath.",
   "064": "In Saṃhāriṇī, let the nasal sound flow into the h. Keep the lips open.",
 };
@@ -245,7 +239,7 @@ function practiceTip(id: string, notes: string) {
 }
 
 function studySections({ id, commentary, references }: StudyModule) {
-  const { history, crossReferences, reflections } = commentary;
+  const { history, reflections, practice, crossReferences } = commentary;
   const sections: StudySection[] = [];
 
   if (history) {
@@ -257,6 +251,34 @@ function studySections({ id, commentary, references }: StudyModule) {
         ? "Agastya’s request to Hayagrīva."
         : history.split(/(?<=[.!?])\s+/, 1)[0],
       content: <Prose text={history} />,
+    });
+  }
+
+  if (reflections) {
+    sections.push({
+      id: "reflections",
+      eyebrow: "Manana",
+      title: "Further reflections",
+      preview: id === "001" ? "A modern reading of kuṇḍalinī’s awakening." : reflections.split(/(?<=[.!?])\s+/, 1)[0],
+      content: (
+        <>
+          <p className="mb-5 text-[1rem] italic leading-relaxed text-ink-muted">
+            Readings that go beyond the classical commentary, offered for contemplation rather
+            than as tradition.
+          </p>
+          <Prose text={reflections} />
+        </>
+      ),
+    });
+  }
+
+  if (practice) {
+    sections.push({
+      id: "practice",
+      eyebrow: "Sādhanā",
+      title: "For practice",
+      preview: practiceTip(id, practice) ?? practice,
+      content: <Prose text={practice} />,
     });
   }
 
@@ -283,24 +305,6 @@ function studySections({ id, commentary, references }: StudyModule) {
             </figure>
           ))}
         </div>
-      ),
-    });
-  }
-
-  if (reflections) {
-    sections.push({
-      id: "reflections",
-      eyebrow: "Manana",
-      title: "Further reflections",
-      preview: id === "001" ? "A modern reading of kuṇḍalinī’s awakening." : reflections.split(/(?<=[.!?])\s+/, 1)[0],
-      content: (
-        <>
-          <p className="mb-5 text-[1rem] italic leading-relaxed text-ink-muted">
-            Readings that go beyond the classical commentary, offered for contemplation rather
-            than as tradition.
-          </p>
-          <Prose text={reflections} />
-        </>
       ),
     });
   }
