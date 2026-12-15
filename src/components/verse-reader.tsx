@@ -24,10 +24,12 @@ import { caseInfo, cn, toDevanagariDigits } from "@/lib/utils";
 export function VerseReader({
   module: mod,
   chant,
+  children,
 }: {
   module: StudyModule;
   /** Rendered at the top of the reading column, above the verse. */
   chant?: React.ReactNode;
+  children: React.ReactNode;
 }) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [hoverId, setHoverId] = useState<string | null>(null);
@@ -105,11 +107,11 @@ export function VerseReader({
   };
 
   return (
-    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-10">
+    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-10 print:block">
       <div className="min-w-0">
-        {chant && <div className="mb-6">{chant}</div>}
+        {chant && <div className="mb-6 print:hidden">{chant}</div>}
 
-        <div className="mb-3 flex items-center justify-between gap-3">
+        <div className="mb-3 flex items-center justify-between gap-3 print:hidden">
           <div className="flex flex-wrap items-center gap-2">
             <ScriptToggle />
             <WordBreakToggle />
@@ -119,7 +121,7 @@ export function VerseReader({
           </p>
         </div>
 
-        <div className="folio rounded-sm px-5 py-7 sm:px-10 sm:py-10">
+        <div className="folio rounded-sm px-5 py-7 sm:px-10 sm:py-10 print:hidden">
           <div className="space-y-6">
             {mod.lines.map((line, li) => (
               <div key={li} className="space-y-1">
@@ -148,13 +150,14 @@ export function VerseReader({
           </div>
         </div>
 
-        <p className="mt-3 text-sm italic text-ink-faint sm:hidden">
+        <p className="mt-3 text-sm italic text-ink-faint sm:hidden print:hidden">
           Tap any word to inspect its meaning, grammar, and syllables.
         </p>
+        {children}
       </div>
 
       {/* Desktop: a sticky column. Mobile: a bottom sheet. */}
-      <aside className="hidden lg:block">
+      <aside className="hidden lg:block print:hidden">
         <div className="sticky top-20">
           {active ? (
             <Inspector token={active} namas={activeNamas} onClose={() => setActiveId(null)} />
@@ -164,7 +167,7 @@ export function VerseReader({
         </div>
       </aside>
       {active && (
-        <div className="fixed inset-x-0 bottom-0 z-40 max-h-[72dvh] overflow-y-auto rounded-t-xl border-t border-line-strong bg-surface-0 px-4 pb-6 pt-2 shadow-[0_-20px_50px_-20px_rgba(40,20,10,0.4)] lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-40 max-h-[72dvh] overflow-y-auto rounded-t-xl border-t border-line-strong bg-surface-0 px-4 pb-6 pt-2 shadow-[0_-20px_50px_-20px_rgba(40,20,10,0.4)] lg:hidden print:hidden">
           <div aria-hidden className="mx-auto mb-3 h-1 w-10 rounded-full bg-line-strong" />
           <Inspector
             token={active}

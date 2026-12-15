@@ -10,6 +10,7 @@ import { ReferenceList } from "@/components/reference-list";
 import { ShlokaArt } from "@/components/shloka-art";
 import { ShareBar } from "@/components/share-bar";
 import { ShlokaNav, type NavEntry } from "@/components/shloka-nav";
+import { FurtherStudy, VerseDisclosure, type StudySection } from "@/components/shloka-study";
 import { VerseReader } from "@/components/verse-reader";
 import { VerseText } from "@/components/verse-text";
 import { getAllModuleIds, getModule, getModuleSummaries, getNeighbours } from "@/lib/content";
@@ -167,24 +168,10 @@ export default async function ShlokaPage({ params }: { params: Promise<{ id: str
             </h1>
           </header>
 
-          <VerseReader module={mod} chant={<ChantBar timing={mod.chant} label={mod.title} />} />
-
-          <div className="mt-14 max-w-3xl space-y-14">
-            {mod.commentary.meaning && (
-              <section>
-                <SectionHeading eyebrow="Artha">Meaning</SectionHeading>
-                <p className="text-[1.2rem] leading-[1.7] text-ink first-letter:float-left first-letter:mr-2.5 first-letter:mt-1 first-letter:font-serif first-letter:text-[3.6rem] first-letter:leading-[0.8] first-letter:text-sindura">
-                  {mod.commentary.meaning}
-                </p>
-                <ShareBar share={share} label={`Share ${mod.number === null ? "the dhyāna" : "this shloka"}`} className="mt-7" />
-              </section>
-            )}
-
-            <section aria-labelledby="verse-text">
-              <SectionHeading eyebrow="Pāṭha" id="verse-text">
-                The verse as text
-              </SectionHeading>
-              <p className="mb-5 text-[1.05rem] leading-relaxed text-ink-muted">
+          <VerseReader module={mod} chant={<ChantBar timing={mod.chant} label={mod.title} />}>
+            <VerseDisclosure>
+              <SectionHeading eyebrow="Pāṭha">The verse as text</SectionHeading>
+              <p className="mb-5 text-[1.05rem] leading-relaxed text-ink-muted print:hidden">
                 To copy into your notes, print, or read in the script you grew up with. Every copy carries
                 a link back here.
               </p>
@@ -192,7 +179,19 @@ export default async function ShlokaPage({ params }: { params: Promise<{ id: str
                 spellings={spellings}
                 source={`${shlokaName(mod)} of the Lalitā Sahasranāma · ${absoluteUrl(shlokaPath(mod.id))}`}
               />
-            </section>
+            </VerseDisclosure>
+          </VerseReader>
+
+          <div className="mt-8 max-w-3xl space-y-12">
+            {mod.commentary.meaning && (
+              <section>
+                <SectionHeading eyebrow="Artha">Meaning</SectionHeading>
+                <p className="text-[1.2rem] leading-[1.7] text-ink first-letter:float-left first-letter:mr-2.5 first-letter:mt-1 first-letter:font-serif first-letter:text-[3.6rem] first-letter:leading-[0.8] first-letter:text-sindura">
+                  {mod.commentary.meaning}
+                </p>
+                <ShareBar share={share} label={`Share ${mod.number === null ? "the dhyāna" : "this shloka"}`} className="mt-7 print:hidden" />
+              </section>
+            )}
 
             {mod.namas.length > 0 && (
               <section>
@@ -203,63 +202,12 @@ export default async function ShlokaPage({ params }: { params: Promise<{ id: str
               </section>
             )}
 
-            {mod.commentary.history && (
-              <section>
-                <SectionHeading eyebrow="Itihāsa">History and background</SectionHeading>
-                <Prose text={mod.commentary.history} />
-              </section>
-            )}
-
-            {mod.commentary.crossReferences?.length ? (
-              <section>
-                <SectionHeading eyebrow="Sambandha">Related passages</SectionHeading>
-                <div className="space-y-10">
-                  {mod.commentary.crossReferences.map((x, i) => (
-                    <figure key={i} className="border-l-2 border-sindura/50 pl-5 sm:pl-6">
-                      <figcaption className="eyebrow mb-3 text-sindura">{x.source}</figcaption>
-                      {x.deva && <p className="deva mb-0.5 text-xl text-ink">{x.deva}</p>}
-                      {x.iast && <p className="iast mb-3 text-[1.02rem] text-ink-faint">{x.iast}</p>}
-                      <blockquote className="display text-[1.2rem] leading-relaxed text-ink">
-                        {x.translation}
-                      </blockquote>
-                      <p className="mt-3 text-[1rem] italic leading-relaxed text-ink-muted">
-                        {x.relevance}
-                      </p>
-                    </figure>
-                  ))}
-                </div>
-              </section>
-            ) : null}
-
-            {mod.commentary.practice && (
-              <section>
-                <SectionHeading eyebrow="Sādhanā">For practice</SectionHeading>
-                <Prose text={mod.commentary.practice} />
-              </section>
-            )}
-
-            {mod.commentary.reflections && (
-              <section>
-                <SectionHeading eyebrow="Manana">Further reflections</SectionHeading>
-                <p className="mb-5 text-[1rem] italic leading-relaxed text-ink-faint">
-                  Readings that go beyond the classical commentary, offered for contemplation rather
-                  than as tradition.
-                </p>
-                <Prose text={mod.commentary.reflections} />
-              </section>
-            )}
-
-            {mod.references.length > 0 && (
-              <section>
-                <SectionHeading eyebrow="Ādhāra">Sources and further study</SectionHeading>
-                <ReferenceList references={mod.references} />
-              </section>
-            )}
+            <FurtherStudy sections={studySections(mod)} />
           </div>
 
-          <Divider className="mb-8 mt-16" />
+          <Divider className="mb-8 mt-12 print:hidden" />
 
-          <nav aria-label="Continue reading" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <nav aria-label="Continue reading" className="grid grid-cols-1 gap-3 sm:grid-cols-2 print:hidden">
             {prev ? <NeighbourLink summary={prev} direction="prev" /> : <span className="hidden sm:block" />}
             {next && <NeighbourLink summary={next} direction="next" />}
           </nav>
@@ -267,6 +215,112 @@ export default async function ShlokaPage({ params }: { params: Promise<{ id: str
       </div>
     </>
   );
+}
+
+// Short cues for drills whose instructions span several long sentences.
+const practiceCues: Record<string, string> = {
+  "001": "Three, five, eight syllables. Breathe after the third name.",
+  "020": "Learn the first name in four pieces — śiñjāna, maṇimañjīra, maṇḍita, śrīpadāmbujā. Then run them together in one breath.",
+  "064": "In Saṃhāriṇī, let the nasal sound flow into the h. Keep the lips open.",
+};
+
+/** Prefer complete sentences from the notes. In a few verses the opening
+ * introduces a difficulty and the drill itself comes a sentence or two later. */
+function practiceTip(id: string, notes: string) {
+  if (practiceCues[id]) return practiceCues[id];
+  const [first, second, third] = notes.trim().split(/(?<=[.!?])\s+/);
+  if (!second) return;
+  if (["034", "050", "088", "123", "124", "127", "130", "182"].includes(id)) return third;
+  if (["002", "100", "112", "150", "161"].includes(id)) return second;
+
+  const pair = first + " " + second;
+  if (pair.length <= 270) return third ? pair : undefined;
+  return first.length >= 130 ? first : second;
+}
+
+function studySections({ id, commentary, references }: StudyModule) {
+  const { history, reflections, practice, crossReferences } = commentary;
+  const sections: StudySection[] = [];
+
+  if (history) {
+    sections.push({
+      id: "history",
+      eyebrow: "Itihāsa",
+      title: "History and background",
+      preview: id === "001"
+        ? "Agastya’s request to Hayagrīva."
+        : history.split(/(?<=[.!?])\s+/, 1)[0],
+      content: <Prose text={history} />,
+    });
+  }
+
+  if (reflections) {
+    sections.push({
+      id: "reflections",
+      eyebrow: "Manana",
+      title: "Further reflections",
+      preview: id === "001" ? "A modern reading of kuṇḍalinī’s awakening." : reflections.split(/(?<=[.!?])\s+/, 1)[0],
+      content: (
+        <>
+          <p className="mb-5 text-[1rem] italic leading-relaxed text-ink-muted">
+            Readings that go beyond the classical commentary, offered for contemplation rather
+            than as tradition.
+          </p>
+          <Prose text={reflections} />
+        </>
+      ),
+    });
+  }
+
+  if (practice) {
+    sections.push({
+      id: "practice",
+      eyebrow: "Sādhanā",
+      title: "For practice",
+      preview: practiceTip(id, practice) ?? practice,
+      content: <Prose text={practice} />,
+    });
+  }
+
+  if (crossReferences?.length) {
+    sections.push({
+      id: "passages",
+      eyebrow: "Sambandha",
+      title: "Related passages",
+      count: crossReferences.length,
+      preview: crossReferences.slice(0, 2).map((x) => x.source.split(" (")[0]).join(" · "),
+      content: (
+        <div className="space-y-10">
+          {crossReferences.map((x, i) => (
+            <figure key={i} className="border-l-2 border-sindura/50 pl-5 sm:pl-6">
+              <figcaption className="eyebrow mb-3 text-sindura">{x.source}</figcaption>
+              {x.deva && <p className="deva mb-0.5 text-xl text-ink">{x.deva}</p>}
+              {x.iast && <p className="iast mb-3 text-[1.02rem] text-ink-faint">{x.iast}</p>}
+              <blockquote className="display text-[1.2rem] leading-relaxed text-ink">
+                {x.translation}
+              </blockquote>
+              <p className="mt-3 text-[1rem] italic leading-relaxed text-ink-muted">
+                {x.relevance}
+              </p>
+            </figure>
+          ))}
+        </div>
+      ),
+    });
+  }
+
+  if (references.length) {
+    sections.push({
+      id: "sources",
+      eyebrow: "Ādhāra",
+      title: "Sources and further study",
+      count: references.length,
+      preview: references[0].title,
+      content: <ReferenceList references={references} />,
+    });
+  }
+
+  return sections;
 }
 
 function NeighbourLink({
