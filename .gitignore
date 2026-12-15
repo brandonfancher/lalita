@@ -51,3 +51,16 @@ next-env.d.ts
 # only the numeric timestamps in data/chant are ever published.
 /sources/
 
+
+# iOS app (ios/): Swift and Xcode build output, per-user Xcode state, and any
+# local copy of the chant recording, which must never be committed (see above).
+/ios/LalitaCore/.build/
+/ios/LalitaCore/.swiftpm/
+xcuserdata/
+*.xcuserstate
+DerivedData/
+/ios/Lalita/**/chant.m4a
+/ios/Lalita/**/chant.mp3
+/ios/Lalita/**/chant.aac
+/ios/Lalita/**/chant.wav
+/ios/Lalita/**/chant.caf

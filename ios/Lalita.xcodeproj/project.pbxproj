@@ -1,0 +1,463 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		027916505CB0232891D51992 /* ShlokaBrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2FBD627E9453FB0B5E718C9 /* ShlokaBrowserView.swift */; };
+		062E55B0EB5F043E76EB68BE /* LocalFilePlayback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 074F0F9DAFD376E4FDC339DD /* LocalFilePlayback.swift */; };
+		3107BAC0C421FD774EDBF4F9 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 838FDB4C833FF809231E58B6 /* AppModel.swift */; };
+		4D26C1BBEE7FD6528DE0BFD1 /* modules in Resources */ = {isa = PBXBuildFile; fileRef = DB6623BF5E216AD5F9AA1122 /* modules */; };
+		566F0BC3D6C0FA8126D8047A /* VerseText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A8FB137BAA2CBC61D27924E /* VerseText.swift */; };
+		68641651DE5FF1B419C048FB /* index.json in Resources */ = {isa = PBXBuildFile; fileRef = 00ACA2F1D4D5B4A0D0E04AB6 /* index.json */; };
+		7562B9F25116CC72AD270AB6 /* youtube-player.html in Resources */ = {isa = PBXBuildFile; fileRef = 2218A34BBD65DDB2394BDD5B /* youtube-player.html */; };
+		7E252C16F547E5484EF70FE1 /* NowPlayingController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FA1B54615C347CC9AF9C52 /* NowPlayingController.swift */; };
+		7EF3EB6330544B55DD115235 /* ChantAudioSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8D78BB9B3B75E7325B6945C /* ChantAudioSource.swift */; };
+		8AB3698BDAAE9FB097EF6823 /* PracticeSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB8036677EB781514C1A93CA /* PracticeSetupView.swift */; };
+		903409299FB0D8EDEA19D318 /* PracticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C61722E934615BB78AA6960D /* PracticeView.swift */; };
+		9FE83B1546C6B3902032F092 /* ShlokaDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9ADDAAE40A242450C5F8F43 /* ShlokaDetailView.swift */; };
+		A4333D2C88F583B604BC5543 /* AudioSessionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DFB72C02CCDBE127CAF4825 /* AudioSessionController.swift */; };
+		B06779E2AA5D34E297ED2B0E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 45D4C7E3B42695910FE2FC68 /* Assets.xcassets */; };
+		C69C85C2A7FD29B2BAC03A1F /* TransportControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDA478506EBA98475AF740E1 /* TransportControls.swift */; };
+		D3B91509770C17DCD49C1A5F /* LalitaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8117346FF7588F4B3A6B36F /* LalitaApp.swift */; };
+		D892DFFDCA3E4BB358CA162D /* YouTubePlayback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B4B89F442E49B1101A6C5EA /* YouTubePlayback.swift */; };
+		E8C8EB27A5C10FEBC61657EE /* ShlokaArtworkProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20E82DF87CFAE9415112A69B /* ShlokaArtworkProvider.swift */; };
+		F9101725307F72959A74E665 /* LalitaCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8B3BEB90BAEF54CE269956A0 /* LalitaCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		00ACA2F1D4D5B4A0D0E04AB6 /* index.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = index.json; path = ../data/index.json; sourceTree = "<group>"; };
+		074F0F9DAFD376E4FDC339DD /* LocalFilePlayback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalFilePlayback.swift; sourceTree = "<group>"; };
+		20E82DF87CFAE9415112A69B /* ShlokaArtworkProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShlokaArtworkProvider.swift; sourceTree = "<group>"; };
+		2218A34BBD65DDB2394BDD5B /* youtube-player.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "youtube-player.html"; sourceTree = "<group>"; };
+		45D4C7E3B42695910FE2FC68 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		612B9FCA77D1E3C97644FFAA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		7B4B89F442E49B1101A6C5EA /* YouTubePlayback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouTubePlayback.swift; sourceTree = "<group>"; };
+		838FDB4C833FF809231E58B6 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		9A8FB137BAA2CBC61D27924E /* VerseText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerseText.swift; sourceTree = "<group>"; };
+		9DFB72C02CCDBE127CAF4825 /* AudioSessionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionController.swift; sourceTree = "<group>"; };
+		A8D78BB9B3B75E7325B6945C /* ChantAudioSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChantAudioSource.swift; sourceTree = "<group>"; };
+		BB8036677EB781514C1A93CA /* PracticeSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeSetupView.swift; sourceTree = "<group>"; };
+		BDA478506EBA98475AF740E1 /* TransportControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransportControls.swift; sourceTree = "<group>"; };
+		C0FA1B54615C347CC9AF9C52 /* NowPlayingController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingController.swift; sourceTree = "<group>"; };
+		C61722E934615BB78AA6960D /* PracticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeView.swift; sourceTree = "<group>"; };
+		D2FBD627E9453FB0B5E718C9 /* ShlokaBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShlokaBrowserView.swift; sourceTree = "<group>"; };
+		D751733AA84DC5500A3F8420 /* Lalita.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Lalita.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DB6623BF5E216AD5F9AA1122 /* modules */ = {isa = PBXFileReference; lastKnownFileType = folder; name = modules; path = ../data/modules; sourceTree = SOURCE_ROOT; };
+		EB480E1EBEAEE7C77C9EB1B8 /* LalitaCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = LalitaCore; path = LalitaCore; sourceTree = SOURCE_ROOT; };
+		F8117346FF7588F4B3A6B36F /* LalitaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LalitaApp.swift; sourceTree = "<group>"; };
+		F9ADDAAE40A242450C5F8F43 /* ShlokaDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShlokaDetailView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8B5246E5DBE775218B0E9F58 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F9101725307F72959A74E665 /* LalitaCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0F44CF1448965BE7C2A8A49C /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				00ACA2F1D4D5B4A0D0E04AB6 /* index.json */,
+				DB6623BF5E216AD5F9AA1122 /* modules */,
+			);
+			name = Data;
+			sourceTree = "<group>";
+		};
+		15783A9B49F4AE1190290328 /* Lalita */ = {
+			isa = PBXGroup;
+			children = (
+				612B9FCA77D1E3C97644FFAA /* Info.plist */,
+				96B4797CC47298653255C6F7 /* App */,
+				4E2FD7D0774ABA13B0F96400 /* Artwork */,
+				555ED32E0705F8A590E95933 /* Audio */,
+				911AA6404FCA39978D931B8F /* Resources */,
+				F7C16A134423855A6525B613 /* Views */,
+			);
+			path = Lalita;
+			sourceTree = "<group>";
+		};
+		47833A2C442430E8F5BBCB6A = {
+			isa = PBXGroup;
+			children = (
+				0F44CF1448965BE7C2A8A49C /* Data */,
+				15783A9B49F4AE1190290328 /* Lalita */,
+				48EDFCDD936E102F264A1B4F /* Packages */,
+				C8C85B7319B698547633152E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		48EDFCDD936E102F264A1B4F /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				EB480E1EBEAEE7C77C9EB1B8 /* LalitaCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		4E2FD7D0774ABA13B0F96400 /* Artwork */ = {
+			isa = PBXGroup;
+			children = (
+				20E82DF87CFAE9415112A69B /* ShlokaArtworkProvider.swift */,
+			);
+			path = Artwork;
+			sourceTree = "<group>";
+		};
+		555ED32E0705F8A590E95933 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				9DFB72C02CCDBE127CAF4825 /* AudioSessionController.swift */,
+				A8D78BB9B3B75E7325B6945C /* ChantAudioSource.swift */,
+				074F0F9DAFD376E4FDC339DD /* LocalFilePlayback.swift */,
+				C0FA1B54615C347CC9AF9C52 /* NowPlayingController.swift */,
+				2218A34BBD65DDB2394BDD5B /* youtube-player.html */,
+				7B4B89F442E49B1101A6C5EA /* YouTubePlayback.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		911AA6404FCA39978D931B8F /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				45D4C7E3B42695910FE2FC68 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		96B4797CC47298653255C6F7 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				838FDB4C833FF809231E58B6 /* AppModel.swift */,
+				F8117346FF7588F4B3A6B36F /* LalitaApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		C8C85B7319B698547633152E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D751733AA84DC5500A3F8420 /* Lalita.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F7C16A134423855A6525B613 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BB8036677EB781514C1A93CA /* PracticeSetupView.swift */,
+				C61722E934615BB78AA6960D /* PracticeView.swift */,
+				D2FBD627E9453FB0B5E718C9 /* ShlokaBrowserView.swift */,
+				F9ADDAAE40A242450C5F8F43 /* ShlokaDetailView.swift */,
+				BDA478506EBA98475AF740E1 /* TransportControls.swift */,
+				9A8FB137BAA2CBC61D27924E /* VerseText.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		FD2D8C510B17BE7C848575F1 /* Lalita */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 505D7FE2388D2C4516D97526 /* Build configuration list for PBXNativeTarget "Lalita" */;
+			buildPhases = (
+				E6A47E92DCCF80755BF902B5 /* Sources */,
+				0CBD58BD8BC245D1D7F082AB /* Resources */,
+				8B5246E5DBE775218B0E9F58 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Lalita;
+			packageProductDependencies = (
+				8B3BEB90BAEF54CE269956A0 /* LalitaCore */,
+			);
+			productName = Lalita;
+			productReference = D751733AA84DC5500A3F8420 /* Lalita.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F071D6FBAA6B1618CC2ED638 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					FD2D8C510B17BE7C848575F1 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 2CF0D978D87F94B944285666 /* Build configuration list for PBXProject "Lalita" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 47833A2C442430E8F5BBCB6A;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				69F93A283A69047EDA84E3FA /* XCLocalSwiftPackageReference "LalitaCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FD2D8C510B17BE7C848575F1 /* Lalita */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0CBD58BD8BC245D1D7F082AB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B06779E2AA5D34E297ED2B0E /* Assets.xcassets in Resources */,
+				68641651DE5FF1B419C048FB /* index.json in Resources */,
+				4D26C1BBEE7FD6528DE0BFD1 /* modules in Resources */,
+				7562B9F25116CC72AD270AB6 /* youtube-player.html in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E6A47E92DCCF80755BF902B5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3107BAC0C421FD774EDBF4F9 /* AppModel.swift in Sources */,
+				A4333D2C88F583B604BC5543 /* AudioSessionController.swift in Sources */,
+				7EF3EB6330544B55DD115235 /* ChantAudioSource.swift in Sources */,
+				D3B91509770C17DCD49C1A5F /* LalitaApp.swift in Sources */,
+				062E55B0EB5F043E76EB68BE /* LocalFilePlayback.swift in Sources */,
+				7E252C16F547E5484EF70FE1 /* NowPlayingController.swift in Sources */,
+				8AB3698BDAAE9FB097EF6823 /* PracticeSetupView.swift in Sources */,
+				903409299FB0D8EDEA19D318 /* PracticeView.swift in Sources */,
+				E8C8EB27A5C10FEBC61657EE /* ShlokaArtworkProvider.swift in Sources */,
+				027916505CB0232891D51992 /* ShlokaBrowserView.swift in Sources */,
+				9FE83B1546C6B3902032F092 /* ShlokaDetailView.swift in Sources */,
+				C69C85C2A7FD29B2BAC03A1F /* TransportControls.swift in Sources */,
+				566F0BC3D6C0FA8126D8047A /* VerseText.swift in Sources */,
+				D892DFFDCA3E4BB358CA162D /* YouTubePlayback.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		2E6CD2D30F211571489156CF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		510377D9B62B28BEA4C8C863 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Lalita/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = study.lalita.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		70897D9DBDA85E1153D5192C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Lalita/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = study.lalita.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		E4FE63D565A32C394C704A37 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2CF0D978D87F94B944285666 /* Build configuration list for PBXProject "Lalita" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2E6CD2D30F211571489156CF /* Debug */,
+				E4FE63D565A32C394C704A37 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		505D7FE2388D2C4516D97526 /* Build configuration list for PBXNativeTarget "Lalita" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				510377D9B62B28BEA4C8C863 /* Debug */,
+				70897D9DBDA85E1153D5192C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		69F93A283A69047EDA84E3FA /* XCLocalSwiftPackageReference "LalitaCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = LalitaCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8B3BEB90BAEF54CE269956A0 /* LalitaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LalitaCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = F071D6FBAA6B1618CC2ED638 /* Project object */;
+}
