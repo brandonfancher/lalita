@@ -3,7 +3,19 @@ import { existsSync } from "node:fs";
 import { commentaryFor } from "../src/lib/bhaskararaya";
 import { getAllModuleIds, getModule, getNamaIndex } from "../src/lib/content";
 import index from "../data/bhaskararaya.json";
+import dhyana from "../data/dhyana-commentary.json";
 import transcriptions from "../data/sastry-transcriptions.json";
+
+const opening = getModule("000");
+assert.equal(opening.kind, "dhyana");
+assert.deepEqual(opening.namas, []);
+assert.match(opening.lines[0].iast, /^sindūrāruṇa vigrahāṃ trinayanāṃ/);
+assert.match(opening.lines[3].iast, /dhyāyet parāmambikām/);
+assert.match(dhyana.sanskrit[0], /^माणिक्यशब्दात्/);
+assert.match(dhyana.sanskrit.at(-1)!, /शिवम् ॥ ५२ ॥$/);
+assert.equal(dhyana.sanskrit.length, dhyana.commentary.paragraphs.length);
+assert([...dhyana.sanskrit, ...dhyana.commentary.paragraphs, ...dhyana.verse.paragraphs].every(p => p.trim()));
+assert.deepEqual(dhyana.verse.title.match(/[¹²³⁴]/g), dhyana.verse.notes.map(note => note[0]));
 
 const names = getNamaIndex();
 assert.equal(names.length, 1000);

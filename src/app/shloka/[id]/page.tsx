@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
-import { Bhaskararaya, commentaryTitle } from "@/components/bhaskararaya";
+import { Bhaskararaya, commentaryTitle, DhyanaCommentary } from "@/components/bhaskararaya";
 import { ChantBar } from "@/components/chant-bar";
 import { breadcrumbs, JsonLd, STOTRA } from "@/components/json-ld";
 import Link from "@/components/link";
@@ -241,17 +241,19 @@ function practiceTip(id: string, notes: string) {
   return first.length >= 130 ? first : second;
 }
 
-function studySections({ id, commentary, references }: StudyModule, classical: ReturnType<typeof commentaryFor>) {
+function studySections({ id, kind, commentary, references }: StudyModule, classical: ReturnType<typeof commentaryFor>) {
   const { history, reflections, practice, crossReferences } = commentary;
   const sections: StudySection[] = [];
 
-  if (classical.passages.length) {
+  if (kind === "dhyana" || classical.passages.length) {
     sections.push({
       id: "bhaskararaya",
       eyebrow: "Bhāṣya",
       title: commentaryTitle,
-      preview: "R. Ananthakrishna Sastry’s English translation, 1925",
-      content: <Bhaskararaya commentary={classical} numbered />,
+      preview: kind === "dhyana"
+        ? "On the first meditation, Sindūrāruṇa vigrahāṃ"
+        : "R. Ananthakrishna Sastry’s English translation, 1925",
+      content: kind === "dhyana" ? <DhyanaCommentary /> : <Bhaskararaya commentary={classical} numbered />,
     });
   }
 

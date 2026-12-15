@@ -1,6 +1,6 @@
 # Bhāskararāya’s commentary
 
-The quotations follow R. Ananthakrishna Sastry’s English translation of
+The 1,000 name entries follow R. Ananthakrishna Sastry’s English translation of
 Bhāskararāya’s *Saubhāgyabhāskara* in the revised second edition of
 *Lalitā Sahasranāma* (1925), printed pages 40–355. The [Kerala State Library
 copy](https://archive.org/details/pli.kerala.rare.25882) is a historical
@@ -14,6 +14,36 @@ discusses names together, or shortens the Sanskrit. His note under 925
 these distinctions, including notes and alternative readings, when editing.
 For example, 82 gives the reading with the army and then discusses the city,
 the reading used in the site’s heading.
+
+## Opening meditation
+
+Only the first four lines of module 000, *Sindūrāruṇa vigrahāṃ* through
+*dhyāyet parāmambikām*, match the meditation at the end of the introduction.
+The editions checked go on to the names without the site's other three
+meditations (*Aruṇāṃ*, *Dhyāyet padmāsanasthāṃ*, *Sakuṅkumavilepanām*).
+Keep the three texts in `data/dhyana-commentary.json` separate from the
+name index.
+
+- Bhāskararāya’s Sanskrit gloss follows the Nirṇaya Sāgar Press third
+  edition (1927), [p. 18, verse 52](https://archive.org/details/lalita-sahasranama-with-commentary-saubhagya-bhaskara-1927-ved-mandir-nirnay-sagar-press/page/n45/mode/1up).
+  It begins at माणिक्यशब्दात् after the discussion of nyāsa and runs
+  through इति शिवम् ॥ ५२ ॥ before the colophon. The transcription joins
+  print line breaks and adds paragraph breaks. I checked it against the
+  [1935 fourth edition, p. 18](https://archive.org/details/lalita-sahasranama-with-saubhagyabhaskara-bhaskaravilasa-kavyam-wls-pansikar-1935-nsp/page/n47/mode/1up).
+  On [p. 17](https://archive.org/details/lalita-sahasranama-with-commentary-saubhagya-bhaskara-1927-ved-mandir-nirnay-sagar-press/page/n44/mode/1up)
+  the author reports the view that the meditation was interpolated
+  (ध्यानश्लोकः प्रक्षिप्त इति वदन्ति).
+- The English rendering of the gloss is a new AI-assisted translation
+  for review. Both editions print पञ्चमो द्रवो in the passage on the red
+  foot. The translation gives the literal “fifth fluid” and flags the
+  uncertain sense. The four verses mentioned at the end belong to the
+  *Paribhāṣā*.
+- [Sastry 1925, p. 27](https://archive.org/details/pli.kerala.rare.25882/page/n38/mode/1up)
+  translates the meditation and gives a recitation note (²), then closes
+  the first kalā without translating this gloss. The separately paginated
+  [Sanskrit text, p. 6](https://archive.org/details/pli.kerala.rare.25882/page/n397/mode/1up)
+  numbers the verse 51 and reads त्रिणयनां. The site and the 1927 edition
+  read त्रिनयनां.
 
 ## Checking an entry
 
