@@ -55,7 +55,9 @@ const shared: {
   sharedText(539, 540, 0),
   sharedText(617, 617, 0, 1, 618),
   sharedText(624, 624, 0, 1, 625),
-  { first: 653, last: 655, under: 655, parts: [[250, 720, 1919]] },
+  sharedText(653, 655, 0),
+  sharedText(665, 666, 1),
+  sharedText(669, 670, 0),
   { first: 742, last: 749, under: 749, parts: [[276, 1252, 1346]] },
 ];
 
