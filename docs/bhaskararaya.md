@@ -39,3 +39,30 @@ the reading used in the site’s heading.
    include it when the reader visits a related name on its own.
 5. Run `pnpm exec tsx scripts/check-bhaskararaya.ts` to verify order,
    coverage, shared passages and page references against both page types.
+
+## Coverage and readings
+
+The shared text covers all 1,000 numbered entries and 66 notes. Under 161
+numbers the translation prints just a heading, with no separate paragraph
+or note. A related explanation can still appear under a different number.
+For instance, the paragraph after 814 treats both 813 and 814. No scan
+is needed to read the text. The local page images remain available for
+checking it and as a fallback if an entry is withdrawn for correction.
+
+Ink and damage obscure a few readings. The reading text and captions mark
+four contextual restorations separately from Sastry’s notes.
+
+| Name | Printed page | Supplied reading |
+| --- | --- | --- |
+| 366 | 177 | [is] |
+| 806 | 295 | [mind] |
+| 819 | 299 | [Up.] |
+| 824 | 301 | [the] |
+
+A stamp crosses the end of Rājīvalochanā at 308 (p. 157). The reading
+follows the visible letters and the name. A blot also touches the heading
+for 360. Faint vowel marks and the typeset letter combination at 392
+(p. 188) merit checking against another impression. The verse markers
+follow the print. For instance, pp. 48, 62 and 99 omit markers at the ends
+of verses 3, 23 and 42. Page 62 also notes that the rules for dividing
+the names in verses 10–32 of the Paribhāṣā were left untranslated.

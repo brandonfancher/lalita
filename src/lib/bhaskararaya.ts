@@ -18,11 +18,14 @@ const entries: Record<number, { name: string; parts: number[][] }> = index;
 // Include that passage once, even when the heading is in another shloka.
 // See docs/bhaskararaya.md for the edition and the indexing conventions.
 function sharedText(first: number, under: number, start: number, end?: number, last = under) {
-  const source = text[under]!;
+  const source = text[under];
   return {
     first, last, under,
     parts: entries[under].parts,
-    transcription: { paragraphs: source.paragraphs!.slice(start, end), notes: end ? undefined : source.notes },
+    transcription: source && {
+      paragraphs: source.paragraphs?.slice(start, end),
+      notes: end === undefined ? source.notes : undefined,
+    },
   };
 }
 

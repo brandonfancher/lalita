@@ -5,6 +5,14 @@ import { titleCase } from "@/lib/transliterate";
 
 export const commentaryTitle = "Bhāskararāya’s commentary";
 
+// Keep editorial interventions separate from the translator’s own notes.
+const restorations: Partial<Record<number, string>> = {
+  366: "[is]",
+  806: "[mind]",
+  819: "[Up.]",
+  824: "[the]",
+};
+
 export function Bhaskararaya({ commentary, numbered = false }: {
   commentary: Commentary;
   numbered?: boolean;
@@ -30,7 +38,12 @@ export function Bhaskararaya({ commentary, numbered = false }: {
               <span className="numerals text-sindura">{index}.</span> {titleCase(iast)}
             </h4>
           )}
-          <Passage parts={parts} transcription={transcription} label={`Name ${index}, ${iast}`} />
+          <Passage
+            parts={parts}
+            transcription={transcription}
+            label={`Name ${index}, ${iast}`}
+            restoration={restorations[index]}
+          />
         </div>
       ))}
       {supplements.map(({ first, last, under, parts, transcription }) => (
@@ -45,10 +58,11 @@ export function Bhaskararaya({ commentary, numbered = false }: {
   );
 }
 
-function Passage({ parts, label, transcription }: {
+function Passage({ parts, label, transcription, restoration }: {
   parts: number[][];
   label: string;
   transcription?: Transcription;
+  restoration?: string;
 }) {
   const first = parts[0][0];
   const last = parts[parts.length - 1][0];
@@ -82,6 +96,11 @@ function Passage({ parts, label, transcription }: {
         </div>
       ))}
       <figcaption className="text-right font-sans text-xs text-ink-faint">
+        {transcription && restoration && (
+          <span className="block text-left text-sm text-ink-muted">
+            The print is obscured here. We supplied “{restoration}” from context.
+          </span>
+        )}
         {first === last ? `p. ${first}` : `pp. ${first}–${last}`}
       </figcaption>
     </figure>

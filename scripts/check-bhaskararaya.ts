@@ -22,6 +22,7 @@ const passages = getAllModuleIds().flatMap((id) => {
 assert.equal(passages.length, names.length);
 
 let checked = 0;
+let footnotes = 0;
 for (const [i, nama] of names.entries()) {
   const n = i + 1;
   assert.equal(nama.index, n);
@@ -37,6 +38,9 @@ for (const [i, nama] of names.entries()) {
     assert(title?.trim(), String(n));
     assert([...paragraphs, ...notes].every(s => s.trim()));
     assert(notes.every(note => /^[¹²³⁴]/.test(note)), String(n));
+    const markers = [title, ...paragraphs].join(" ").match(/[¹²³⁴]/g) ?? [];
+    assert.deepEqual(markers, notes.map(note => note[0]), `Footnotes for name ${n}`);
+    footnotes += notes.length;
     checked++;
   }
   for (const group of supplements) {
@@ -53,5 +57,7 @@ for (const [i, nama] of names.entries()) {
 assert.equal(pages.size, 316);
 for (const page of pages) assert(existsSync(`public/sastry-1925/${page}.webp`));
 assert.equal(checked, Object.keys(transcriptions).length);
+assert.equal(checked, names.length);
+assert.equal(footnotes, 66);
 assert(passages[924].transcription?.notes?.some(note => note.includes("which is dropped here")));
-console.log(`${checked} entries in HTML, ${names.length - checked} facsimiles, ${pages.size} pages`);
+console.log(`${checked} entries in HTML, ${footnotes} notes, ${pages.size} source pages`);
